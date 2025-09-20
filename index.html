@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Pegada de Carbono Comunitária</title>
+    <meta name="description"
+        content="Estimativa simples de emissões mensais e dicas de redução. Projeto de Extensão (PEX)." />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+        <h1>Calculadora de Pegada de Carbono</h1>
+        <p class="subtitle">MVP 100% HTML/CSS/JS • Sem backend • Uso educacional</p>
+    </header>
+
+    <main id="conteudo" class="container">
+        <section id="introducao" class="card">
+            <h2>Sobre</h2>
+            <p>
+                Esta calculadora faz uma <strong>estimativa</strong> de emissões mensais de GEE a partir de hábitos
+                em <em>transporte</em>, <em>energia</em> e <em>alimentação</em>, e apresenta recomendações práticas.
+                Os fatores utilizados são referências públicas simplificadas e servem para fins educativos.
+            </p>
+            <ul class="ods">
+                <li>ODS 13 – Ação climática</li>
+                <li>ODS 12 – Consumo responsável</li>
+                <li>ODS 11 – Cidades sustentáveis</li>
+            </ul>
+        </section>
+
+        <section id="formulario" class="card">
+            <h2>Informe seus hábitos (médias mensais)</h2>
+            <form id="form-pegada" novalidate>
+                <fieldset>
+                    <legend>Transporte</legend>
+                    <div class="field">
+                        <label for="carro_km_mes">Carro particular (km/mês)</label>
+                        <input id="carro_km_mes" name="carro_km_mes" type="number" min="0" step="1" placeholder="0" />
+                    </div>
+                    <div class="field">
+                        <label for="onibus_km_mes">Ônibus (km/mês)</label>
+                        <input id="onibus_km_mes" name="onibus_km_mes" type="number" min="0" step="1" placeholder="0" />
+                    </div>
+                    <div class="field">
+                        <label for="aviao_km_mes">Avião (km/mês)</label>
+                        <input id="aviao_km_mes" name="aviao_km_mes" type="number" min="0" step="1" placeholder="0" />
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Energia e gás</legend>
+                    <div class="field">
+                        <label for="kwh_mes">Energia elétrica (kWh/mês)</label>
+                        <input id="kwh_mes" name="kwh_mes" type="number" min="0" step="1" placeholder="0" />
+                    </div>
+                    <div class="field">
+                        <label for="glp_botijoes_mes">GLP (botijões de 13 kg/mês)</label>
+                        <input id="glp_botijoes_mes" name="glp_botijoes_mes" type="number" min="0" step="0.1"
+                            placeholder="0" />
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Alimentação</legend>
+                    <div class="field">
+                        <label for="kg_bovina_mes">Carne bovina (kg/mês)</label>
+                        <input id="kg_bovina_mes" name="kg_bovina_mes" type="number" min="0" step="0.1"
+                            placeholder="0" />
+                    </div>
+                    <div class="field">
+                        <label for="kg_frango_mes">Frango (kg/mês)</label>
+                        <input id="kg_frango_mes" name="kg_frango_mes" type="number" min="0" step="0.1"
+                            placeholder="0" />
+                    </div>
+                    <div class="field">
+                        <label for="kg_laticinios_mes">Laticínios (kg/mês)</label>
+                        <input id="kg_laticinios_mes" name="kg_laticinios_mes" type="number" min="0" step="0.1"
+                            placeholder="0" />
+                    </div>
+                </fieldset>
+
+                <div class="actions">
+                    <button type="submit" class="btn primary">Calcular</button>
+                    <button type="button" id="btn-limpar" class="btn">Limpar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="resultado" class="card" aria-live="polite" hidden>
+            <h2>Resultado</h2>
+            <p id="resumo"></p>
+            <div id="distribuicao" class="bars"></div>
+            <div class="actions">
+                <button id="btn-salvar" class="btn">Salvar resultado</button>
+                <button id="btn-comparar" class="btn">Comparar com último</button>
+            </div>
+            <div id="comparacao" class="comparacao" hidden></div>
+        </section>
+
+        <section id="dicas" class="card">
+            <h2>Recomendações práticas</h2>
+            <ul>
+                <li>Troque parte dos deslocamentos por caminhada, bicicleta ou transporte coletivo.</li>
+                <li>Ajuste o chuveiro e o ar-condicionado para reduzir o consumo elétrico.</li>
+                <li>Planeje refeições com mais base vegetal e reduza porções de carne bovina.</li>
+                <li>Evite desperdício de alimentos e priorize produtos locais/da estação.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Projeto de Extensão (PEX) — Calculadora de Pegada de Carbono •
+            <a href="https://no.descomplica.com.br/knowledge/o-que-%C3%A9-projeto-de-extens%C3%A3o" target="_blank"
+                rel="noopener noreferrer">O que é PEX?</a>
+        </p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
